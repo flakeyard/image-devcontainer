@@ -116,7 +116,7 @@ jobs:
     needs: [image, licenses, rebuild]
     # Dispatched runs post their final status on every outcome.
     if: ${{ !cancelled() || github.event_name == 'workflow_dispatch' }}
-    uses: flakeyard/workflow-check/.github/workflows/check.yaml@26bb51de7d33a21bfa420c1b75c645041dd227cf # v0.7.0
+    uses: flakeyard/workflow-check/.github/workflows/check.yaml@078ce6fe305f187d9fd8f1540b9eaeb8ee914264 # v0.7.1
     permissions:
       actions: read # own job name and the jobs of the run
       contents: read # repository files through the contents API
