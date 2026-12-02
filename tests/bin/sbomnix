@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-# Stub of sbomnix for the unit tests: records "NIX_PATH=... ARGS" in $CALLS
-# and writes $SBOM to the file after --cdx.
+# Stub of sbomnix for the unit tests: records the arguments (with $PWD as
+# WORK) in $CALLS, copies flake/flake.nix to $SBOM_FLAKE when set, and writes
+# $SBOM to the file after --cdx.
 set -euo pipefail
-echo "NIX_PATH=${NIX_PATH-} $*" >>"${CALLS}"
+args=$*
+echo "${args//"${PWD}"/WORK}" >>"${CALLS}"
+if [[ -n ${SBOM_FLAKE-} && -f flake/flake.nix ]]; then
+  cp -- flake/flake.nix "${SBOM_FLAKE}"
+fi
 while (($#)); do
   if [[ $1 == --cdx ]]; then
     cp -- "${SBOM}" "$2"

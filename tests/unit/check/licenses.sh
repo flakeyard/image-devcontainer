@@ -12,7 +12,7 @@ nixpkgs=/nix/store/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-source
 # and a known license of nix-cmd.
 licenses_setup() {
   stubbed_setup
-  apply SYSTEM=x86_64-linux SBOM="${work}/sbom.json" CLOSURE="${work}/closure" CLOSURE_ROOT="${closure_root}"
+  apply SYSTEM=x86_64-linux SBOM="${work}/sbom.json" SBOM_FLAKE="${work}/flake.nix" CLOSURE="${work}/closure" CLOSURE_ROOT="${closure_root}"
   apply NIXPKGS="${nixpkgs}"
   apply NON_REDISTRIBUTABLE="${work}/deny" KNOWN_LICENSES="${work}/known.json"
   apply LICENSES_JQ="${code_root}/scripts/check/licenses" IMAGE_LIB="${code_root}/scripts/lib/image.sh"
@@ -53,8 +53,15 @@ if [[ -n ${current} ]] && ! jq -e '.components[1].licenses[0].license.id == "LGP
   report "nix-cmd was not completed: $(<"${work}/out.json")"
 fi
 expect message "2 components for 2 store paths"
-# The store path, not the flake: sbomnix would clone all of nixpkgs for it.
-expect_calls "NIX_PATH=nixpkgs=${nixpkgs} ${closure_root} --cdx sbom.cdx.json"
+# The path-locked wrapper flake, not the repo flake: sbomnix 1.10 skips
+# metadata for a store path and clones all of nixpkgs for a git-locked flake.
+expect_calls "--impure path:WORK/flake#packages.x86_64-linux.default --cdx sbom.cdx.json"
+if [[ -n ${current} ]] && ! grep -Fq "inputs.nixpkgs.url = \"path:${nixpkgs}\";" "${work}/flake.nix"; then
+  report "wrapper flake did not pin nixpkgs by path: $(<"${work}/flake.nix")"
+fi
+if [[ -n ${current} ]] && ! grep -Fq "builtins.storePath \"${closure_root}\"" "${work}/flake.nix"; then
+  report "wrapper flake did not reference closure_root: $(<"${work}/flake.nix")"
+fi
 finish
 
 licenses_setup

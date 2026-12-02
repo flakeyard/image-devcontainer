@@ -5,15 +5,21 @@
 { pkgs, parts }:
 let
   inherit (pkgs) lib;
-  ids =
-    package:
-    map (license: license.spdxId or license.shortName) (
-      lib.toList (package.meta.license or (throw "${package.name} has no meta.license"))
-    );
-  # The Nix package is a wrapper without a license; its libraries have one.
+  licenseIds =
+    license:
+    if builtins.isList license then
+      lib.concatMap licenseIds license
+    else if (license.licenseType or null) == "compound" then
+      lib.concatMap licenseIds license.licenses
+    else if (license.licenseType or null) == "exception" then
+      licenseIds license.license
+    else
+      [ (license.spdxId or license.shortName) ];
+  ids = package: licenseIds (package.meta.license or (throw "${package.name} has no meta.license"));
+  # The Nix package and its libraries, built separately under nixVersions.
   nixLibrary = parts.nix.passthru.libs.nix-util;
-  # Libraries of the Nix package, built separately.
   nixComponents = [
+    "nix"
     "nix-cmd"
     "nix-expr"
     "nix-fetchers"
@@ -44,6 +50,15 @@ lib.genAttrs nixComponents (_: ids nixLibrary)
   # Outputs of glibc and gcc under other names.
   getent-glibc = ids pkgs.glibc;
   xgcc = ids pkgs.stdenv.cc.cc;
+  # Packages whose nixpkgs attribute name, version or compound/exception
+  # meta.license format sbomnix 1.10 does not match automatically.
+  boehm-gc = ids pkgs.boehmgc;
+  boost = ids pkgs.boost189;
+  busybox = ids pkgs.busybox-sandbox-shell;
+  gmp-with-cxx = ids pkgs.gmpxx;
+  libgit2 = ids pkgs.libgit2;
+  systemd-minimal-libs = ids pkgs.systemdMinimal;
+  util-linux-minimal = ids pkgs.util-linuxMinimal;
   # icu has no meta.license in nixpkgs; ICU 74 and later use the Unicode
   # License v3 (its LICENSE file).
   icu4c = [ lib.licenses.unicode-30.spdxId ];
