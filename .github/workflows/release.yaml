@@ -17,7 +17,7 @@ env:
 
 jobs:
   release:
-    uses: flakeyard/workflow-release/.github/workflows/release.yaml@739ffd1bde68c07a6cb3aeace74cc5cfcbb29a84 # v0.2.10
+    uses: flakeyard/workflow-release/.github/workflows/release.yaml@4edf383b730978e7b89c1a4f7ded8e5b75d3fe37 # v0.2.11
     # Required by the called workflow for every path; with the App, its token
     # does the writes.
     permissions:
