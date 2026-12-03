@@ -16,7 +16,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     atom-data-formats = {
-      url = "git+https://github.com/flakeyard/atom-data-formats?ref=v0&rev=ec8a3ea9844ede73572b46fe21df27fd882417bb&shallow=1";
+      url = "git+https://github.com/flakeyard/atom-data-formats?ref=v0&rev=8d4ea8f6d1f23091c9aa8fc05c80f3e9891dd017&shallow=1";
       inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.git-hooks.follows = "git-hooks";
     };
