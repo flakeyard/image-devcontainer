@@ -26,7 +26,7 @@
       inputs.git-hooks.follows = "git-hooks";
     };
     atom-nix = {
-      url = "git+https://github.com/flakeyard/atom-nix?ref=v0&rev=c591b0716c9fe3f16074637e63ee9128e602ee6a&shallow=1";
+      url = "git+https://github.com/flakeyard/atom-nix?ref=v0&rev=35440f2d2dc96d816efaafd5b7e68a7dd4c49153&shallow=1";
       inputs.treefmt-nix.follows = "treefmt-nix";
       inputs.git-hooks.follows = "git-hooks";
     };
