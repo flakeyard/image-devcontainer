@@ -299,12 +299,14 @@ nixpkgs, such as `nix run nixpkgs#reuse`. Nix on the host works as well:
   and TOML files with yamllint, biome and taplo and the metadata of the actions
   and of Renovate with check-jsonschema (`checks.data-formats`), nixfmt, shfmt,
   prettier and taplo check the formatting through treefmt (`checks.treefmt`,
-  `nix fmt`), and [atom-workflows][atom-workflows] lints the workflows and
-  actions with actionlint and zizmor (`checks.workflows`). The apps
-  `markdown-links` and `workflows-online` check every link of the Markdown files
-  and run the audits of zizmor that need the network; CI does not run them,
-  since workflow-check runs apps only with its flake, which this repository
-  leaves empty.
+  `nix fmt`), [atom-workflows][atom-workflows] lints the workflows and actions
+  with actionlint and zizmor (`checks.workflows`), and
+  [atom-workspace][atom-workspace] checks that no forbidden tool configuration
+  files are committed (`checks.workspace-tool-configs`, [FY-0044][fy-0044]). The
+  apps `markdown-links` and `workflows-online` check every link of the Markdown
+  files and run the audits of zizmor that need the network; CI does not run
+  them, since workflow-check runs apps only with its flake, which this
+  repository leaves empty.
 - `nix run .#check-reproducible` rebuilds the derivations of the image that
   `cache.nixos.org` does not have with `--rebuild`, whatever the local store has
   built, and compares two streams of the image;
@@ -388,3 +390,5 @@ are released:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0012-develop-in-container.md
 [fy-0042]:
   https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0042-set-up-the-dev-container-with-one-command-and-keep-worktrees-inside-it.md
+[fy-0044]:
+  https://github.com/flakeyard/decisions/blob/main/docs/adr/records/0044-forbid-tool-configs-in-atom-workspace.md
