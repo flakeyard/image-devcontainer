@@ -1,5 +1,5 @@
 {
-  "image": "ghcr.io/flakeyard/image-devcontainer:v0.3.0@sha256:2bd17dd90e37bfc5f47f2ea5b6792bbb4e7708b85e2cc02df9a6a090ea5a8778",
+  "image": "ghcr.io/flakeyard/image-devcontainer:v0.3.1@sha256:b595c19ed7dfa3f3f30deb0b2f3492005543ecd0c113902314418c51a3d9f532",
   "workspaceMount": "source=${localWorkspaceFolder},target=/home/dev/${localWorkspaceFolderBasename},type=bind",
   "workspaceFolder": "/home/dev/${localWorkspaceFolderBasename}",
   "postCreateCommand": "devcontainer-setup"
