@@ -140,17 +140,17 @@
         "lib-atom": "lib-atom_6"
       },
       "locked": {
-        "lastModified": 1796241090,
-        "narHash": "sha256-WPLTZRmwD+LyZX6wo8gVo5SKrKqwBxpUu83y4GJZhvM=",
+        "lastModified": 1796248513,
+        "narHash": "sha256-rRVgnpN9f1HfZunsjEVUNBj98YyIB8m8maWIbQ4nkbw=",
         "ref": "v0",
-        "rev": "84dda71cdf2d8c4cf9aa8ad0fd59bf0905f0884a",
+        "rev": "ff0cb38bfa63d399f3666e28b512f4d748e5b505",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-workflows"
       },
       "original": {
         "ref": "v0",
-        "rev": "84dda71cdf2d8c4cf9aa8ad0fd59bf0905f0884a",
+        "rev": "ff0cb38bfa63d399f3666e28b512f4d748e5b505",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-workflows"
@@ -350,17 +350,17 @@
     },
     "lib-atom_6": {
       "locked": {
-        "lastModified": 1795126139,
-        "narHash": "sha256-LsusrQyGbPm9B8jOxmGY6gIQ3xDFdonL22Sbtvpu+ms=",
+        "lastModified": 1796241996,
+        "narHash": "sha256-mM9zrzqtC0VUJjiGU+nhFPHCdvyV+a7ypcNv1CmOmn0=",
         "ref": "v0",
-        "rev": "99d4af06332a1a4b33f51aa4d2ccf2b3627af46b",
+        "rev": "f6f32a02f946b71c8ff6ead485957378f76a007f",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/lib-atom"
       },
       "original": {
         "ref": "v0",
-        "rev": "99d4af06332a1a4b33f51aa4d2ccf2b3627af46b",
+        "rev": "f6f32a02f946b71c8ff6ead485957378f76a007f",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/lib-atom"

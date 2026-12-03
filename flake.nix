@@ -40,7 +40,7 @@
       inputs.git-hooks.follows = "git-hooks";
     };
     atom-workflows = {
-      url = "git+https://github.com/flakeyard/atom-workflows?ref=v0&rev=84dda71cdf2d8c4cf9aa8ad0fd59bf0905f0884a&shallow=1";
+      url = "git+https://github.com/flakeyard/atom-workflows?ref=v0&rev=ff0cb38bfa63d399f3666e28b512f4d748e5b505&shallow=1";
       inputs.git-hooks.follows = "git-hooks";
     };
     atom-workspace.url = "git+https://github.com/flakeyard/atom-workspace?ref=v0&rev=900775cdcb5642ff1bc573f4020a852904cb45ce&shallow=1";
