@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.1](https://github.com/flakeyard/image-devcontainer/compare/v0.3.0...v0.3.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update flake input git-hooks to 26f3f17 ([#196](https://github.com/flakeyard/image-devcontainer/issues/196)) ([e27931d](https://github.com/flakeyard/image-devcontainer/commit/e27931dde5cedbbe352f92edb4b32e30cbafc2df))
+* **deps:** update flake input nixpkgs to 9aa1957 ([#197](https://github.com/flakeyard/image-devcontainer/issues/197)) ([91dc8d0](https://github.com/flakeyard/image-devcontainer/commit/91dc8d06282b1254f6b01bed653444a2e55b5a07))
+* **deps:** update flake input treefmt-nix to 36bb248 ([#198](https://github.com/flakeyard/image-devcontainer/issues/198)) ([1921db9](https://github.com/flakeyard/image-devcontainer/commit/1921db9f4776d9076680bf2d0e7ceaa69573c0de))
+* switch nixpkgs to nixos-26.11 and adapt check-licenses for sbomnix 1.10 ([#201](https://github.com/flakeyard/image-devcontainer/issues/201)) ([f3ac11a](https://github.com/flakeyard/image-devcontainer/commit/f3ac11aa071842b944235c754cb32982955682bf))
+
 ## [0.3.0](https://github.com/flakeyard/image-devcontainer/compare/v0.2.2...v0.3.0) (2026-11-23)
 
 
