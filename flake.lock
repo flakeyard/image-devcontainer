@@ -11,17 +11,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795130838,
-        "narHash": "sha256-2GpyS5cFfQMTUmW9sUuBK02hMNHZySXaXvzLWUxDgaA=",
+        "lastModified": 1796239322,
+        "narHash": "sha256-MSQkPUNTRrE5z3/OK/PGxa6wSxNyv2IJjbwfyP6Q56o=",
         "ref": "v0",
-        "rev": "933cbb3ff234825dd19a55c91a1bb279ea2682cb",
+        "rev": "ec8a3ea9844ede73572b46fe21df27fd882417bb",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-data-formats"
       },
       "original": {
         "ref": "v0",
-        "rev": "933cbb3ff234825dd19a55c91a1bb279ea2682cb",
+        "rev": "ec8a3ea9844ede73572b46fe21df27fd882417bb",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-data-formats"
@@ -38,17 +38,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795130838,
-        "narHash": "sha256-n0JKu2K4JuNkxd3yD6kE/QYogN3CzMeyQXOO8Hu1fn4=",
+        "lastModified": 1796241727,
+        "narHash": "sha256-wUv4LeoO51jhbATckyEnZS8NJkeQQnIfhWtmrDlNUXA=",
         "ref": "v0",
-        "rev": "90a9dc7b59521c187fabd6662205b88e712d088d",
+        "rev": "d1dd0144b354ea30622bcca9725f3e1b7944bc84",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-markdown"
       },
       "original": {
         "ref": "v0",
-        "rev": "90a9dc7b59521c187fabd6662205b88e712d088d",
+        "rev": "d1dd0144b354ea30622bcca9725f3e1b7944bc84",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-markdown"
@@ -140,17 +140,17 @@
         "lib-atom": "lib-atom_6"
       },
       "locked": {
-        "lastModified": 1795130870,
-        "narHash": "sha256-1s0QD9+TwUqSSbCMY0C9x31Ien0XfjS0SiBSE4a7rY0=",
+        "lastModified": 1796241090,
+        "narHash": "sha256-WPLTZRmwD+LyZX6wo8gVo5SKrKqwBxpUu83y4GJZhvM=",
         "ref": "v0",
-        "rev": "5eeed2dd0411ebdd186d37bc401712edc5069aa1",
+        "rev": "84dda71cdf2d8c4cf9aa8ad0fd59bf0905f0884a",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-workflows"
       },
       "original": {
         "ref": "v0",
-        "rev": "5eeed2dd0411ebdd186d37bc401712edc5069aa1",
+        "rev": "84dda71cdf2d8c4cf9aa8ad0fd59bf0905f0884a",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-workflows"
@@ -161,17 +161,17 @@
         "lib-atom": "lib-atom_7"
       },
       "locked": {
-        "lastModified": 1795130838,
-        "narHash": "sha256-PcYAWXPdrA7/AyK+g+SucfnQV2hCEHgcM8ZTuycMeAc=",
+        "lastModified": 1796241736,
+        "narHash": "sha256-RtA6lKxs7QjoUrVuiNr8ca1mFgYQ3Ch9+RLyWpUGqRU=",
         "ref": "v0",
-        "rev": "19b05dd722aa405c6110364ca60438d94855d1fe",
+        "rev": "900775cdcb5642ff1bc573f4020a852904cb45ce",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-workspace"
       },
       "original": {
         "ref": "v0",
-        "rev": "19b05dd722aa405c6110364ca60438d94855d1fe",
+        "rev": "900775cdcb5642ff1bc573f4020a852904cb45ce",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-workspace"
@@ -386,17 +386,17 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1795963614,
-        "narHash": "sha256-n1a5xx+EsopmJXtW7iCKm/ZdWxndx4FJT8ZFpGbvkXo=",
-        "ref": "nixos-26.05",
-        "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
+        "lastModified": 1796121032,
+        "narHash": "sha256-ktTR7WJl5cgkvMsqlU7QSa49E9jg8R6MwjbjVrbWNc4=",
+        "ref": "nixos-26.11",
+        "rev": "3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs"
       },
       "original": {
-        "ref": "nixos-26.05",
-        "rev": "9aa1957a97793db1ac0df0b9f6a9d1da286a24f9",
+        "ref": "nixos-26.11",
+        "rev": "3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs"

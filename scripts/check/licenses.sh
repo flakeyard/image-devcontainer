@@ -23,17 +23,40 @@ output=$1
 source "${IMAGE_LIB}"
 system=$(current_system)
 
+# write_flake DIR: writes a flake in DIR whose default package is CLOSURE_ROOT
+# and whose nixpkgs input is NIXPKGS by store path.
+# sbomnix 1.10 skips nixpkgs metadata for a store-path target, and for a
+# git-locked flake it re-fetches nixpkgs without shallow=1 (a clone of the
+# whole nixpkgs history). A path-locked wrapper flake gives sbomnix the pinned
+# nixpkgs store path without network access while evaluating to CLOSURE_ROOT.
+write_flake() {
+  local dir=$1
+  mkdir -p -- "${dir}"
+  cat >"${dir}/flake.nix" <<EOF
+{
+  inputs.nixpkgs.url = "path:${NIXPKGS}";
+  outputs =
+    { nixpkgs, ... }:
+    let
+      pkgs = import nixpkgs { system = "${system}"; };
+      paths = nixpkgs.lib.splitString "\n" (builtins.readFile (builtins.storePath "${CLOSURE_ROOT}"));
+    in
+    {
+      packages."${system}".default = pkgs.writeText "image-closure-root" (
+        builtins.concatStringsSep "\n" (map builtins.storePath paths)
+      );
+    };
+}
+EOF
+}
+
 # generate_sbom DIR: writes the SBOM of the image as sbomnix makes it to
 # DIR/sbom.cdx.json. sbomnix runs in DIR, where it also writes its other
 # outputs and its HTTP cache.
-# sbomnix gets the store path and the nixpkgs in NIX_PATH, not the flake: for
-# a flake, sbomnix 1.7.6 to 1.10 fetch its nixpkgs input again without
-# shallow=1, a clone of the whole nixpkgs history. sbomnix 1.10 documents that
-# it skips the nixpkgs metadata for a store path; then no component has a
-# license and the check fails with "unlicensed". Revisit on a sbomnix upgrade.
 generate_sbom() {
   local dir=$1
-  (cd -- "${dir}" && NIX_PATH="nixpkgs=${NIXPKGS}" sbomnix "${CLOSURE_ROOT}" --cdx sbom.cdx.json >&2)
+  write_flake "${dir}/flake"
+  (cd -- "${dir}" && sbomnix --impure "path:${dir}/flake#packages.${system}.default" --cdx sbom.cdx.json >&2)
 }
 
 # complete_licenses SBOM: prints SBOM, its components without a license
