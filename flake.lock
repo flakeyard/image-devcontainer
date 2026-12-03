@@ -38,17 +38,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796241727,
-        "narHash": "sha256-wUv4LeoO51jhbATckyEnZS8NJkeQQnIfhWtmrDlNUXA=",
+        "lastModified": 1796248585,
+        "narHash": "sha256-7PE8U/H3ZMOZIf8Im3qz3FzBF0GO8n1vRBP6m6O2RDA=",
         "ref": "v0",
-        "rev": "d1dd0144b354ea30622bcca9725f3e1b7944bc84",
+        "rev": "fad5a22ad9af0e7772a6fe237256f42547e10850",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-markdown"
       },
       "original": {
         "ref": "v0",
-        "rev": "d1dd0144b354ea30622bcca9725f3e1b7944bc84",
+        "rev": "fad5a22ad9af0e7772a6fe237256f42547e10850",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/atom-markdown"
@@ -278,17 +278,17 @@
     },
     "lib-atom_2": {
       "locked": {
-        "lastModified": 1795126139,
-        "narHash": "sha256-LsusrQyGbPm9B8jOxmGY6gIQ3xDFdonL22Sbtvpu+ms=",
+        "lastModified": 1796241996,
+        "narHash": "sha256-mM9zrzqtC0VUJjiGU+nhFPHCdvyV+a7ypcNv1CmOmn0=",
         "ref": "v0",
-        "rev": "99d4af06332a1a4b33f51aa4d2ccf2b3627af46b",
+        "rev": "f6f32a02f946b71c8ff6ead485957378f76a007f",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/lib-atom"
       },
       "original": {
         "ref": "v0",
-        "rev": "99d4af06332a1a4b33f51aa4d2ccf2b3627af46b",
+        "rev": "f6f32a02f946b71c8ff6ead485957378f76a007f",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/flakeyard/lib-atom"
