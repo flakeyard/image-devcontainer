@@ -12,7 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {
-      url = "git+https://github.com/numtide/treefmt-nix?ref=main&rev=36bb2486e0426bb2b4bee60f62378aa45f8a74e2&shallow=1";
+      url = "git+https://github.com/numtide/treefmt-nix?ref=main&rev=a6b1779a5e91ce6f4533c1dba3317c5f2d71510a&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     atom-data-formats = {
